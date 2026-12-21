@@ -50,15 +50,20 @@ The integration build is separate from the 0.1.1 packaging scripts. See
 
 ## Rainline comparison
 
+[![Rainline at street level: the red ring reflected in a puddle, individual ripples and rough asphalt](docs/media/rainline/00-rainline.jpg)](docs/media/rainline/00-rainline.jpg)
+
+[Wet asphalt close-up](docs/media/rainline/05-wet-asphalt.jpg) · [Street and details](docs/media/rainline/03-rain-on.jpg) · [Continuous film vs. puddles](docs/media/rainline/04-material.jpg)
+
 **Left: published Infrastructure 0.1.1. Right: planar + SSR enabled.**
 Both use the same TomBSDF 0.2.1, Lighting Probes 0.2.6, lights, camera,
-wet-road textures and probe presets. Look at the reflected red ring and
-display case in the lower view. These are actual Studio captures, separate
-from the isolated shader gallery.
+retuned road and probe presets. In the lower view, the red ring reflects in
+the puddle while the rougher asphalt breaks up the display case reflection.
+The main shot has rain enabled. The controlled views below hide random rain
+particles. All are Studio captures.
 
 [![Rainline wide and street-level views, published service on the left and the optional provider on the right](docs/media/rainline/01-release.jpg)](docs/media/rainline/01-release.jpg)
 
-[Off / SSR / planar + SSR](docs/media/rainline/02-switches.jpg) · [With rain](docs/media/rainline/03-rain-on.jpg) · [Capture settings and limitations](docs/Reflections-Install.md#rainline-comparison)
+[Off / SSR / planar + SSR](docs/media/rainline/02-switches.jpg) · [Capture settings and limitations](docs/Reflections-Install.md#rainline-comparison)
 
 ## Components
 

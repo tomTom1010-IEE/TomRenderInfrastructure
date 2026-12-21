@@ -36,7 +36,17 @@
 
 ### Rainline 湿路面对照
 
-[上一个发行版与集成版](media/rainline/01-release.jpg)的两边用了相同的水膜贴图、灯光、曝光和探针设置。低机位看店面红环和白色展柜的下方：[同版开关图](media/rainline/02-switches.jpg)从左到右依次是都关、只开 SSR、平面和 SSR 都开。SSR 能找回部分灯牌和红环，平面能补全轮廓。这三格更适合判断应该开哪一项。[雨夜展示图](media/rainline/03-rain-on.jpg)保留了雨，雨丝本身没有逐帧对齐。
+**先把水洼和沥青分开，再调倒影。** 看[材质前后对照](media/rainline/04-material.jpg)：反射系统保持不变。左侧连续水膜把路面连成一整片亮面；右侧在红环下方留下清晰的积水倒影，展柜前能看见沥青颗粒。放大右下角路灯的高光，可以看到水波。
+
+| `RG_Road` 材质 | 本次示例设置 |
+| --- | --- |
+| 底层 | `Roughness` 0.65，主法线 0.85，细节法线 0.08。 |
+| 水膜覆盖 | `CoatWeight` 1；用 `CoatMask` 区分洼外和洼内，灰度约 0.22 和 0.95。 |
+| 水膜粗糙度 | `CoatRoughness` 0.85；`CoatRoughnessMap` 与遮罩对齐，洼外约 0.26，洼内约 0.03。**覆盖越高处越光滑**，别把两张图填反。 |
+| 水波 | 沿用原水波法线，`CoatNormalScale` 从 0.02 调到 0.05，`CoatNormalBaseBlend` 0。水波来自材质，和是否让雨粒子进入镜像是两件事。 |
+| 反射 | 折射率 `CoatIOR` 1.333，总强度 `ReflectionIntensity` 1.7。平面组号 1，平面和 SSR 的接受权重均为 1。 |
+
+[上一个发行版与集成版](media/rainline/01-release.jpg)两边都用了这套新材质。低机位看店面红环和白色展柜的下方：[同版开关图](media/rainline/02-switches.jpg)从左到右依次是探针和天空、加上 SSR、再加平面反射。为排除随机雨丝，这两组对照都隐藏了雨粒子。[雨夜展示图](media/rainline/03-rain-on.jpg)则保留了场景降雨。
 
 ## 不放镜面的亮面：添加 SSR
 

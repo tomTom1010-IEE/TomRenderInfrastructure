@@ -35,17 +35,21 @@ Use either stock Screencap or the OfflineReShade branch. Supported F11, render c
 
 [Wide and low cameras](media/rainline/01-release.jpg) compare the public 0.1.1 base (left) and the integration Core with the optional provider (right). Both use the same TomBSDF 0.2.1, Lighting Probes 0.2.6 and **existing** probe entry. The two 1024 HDR reflection probes and SH volume already used preset 1 in both versions. The difference is not the new-item default.
 
-[Same-build controls](media/rainline/02-switches.jpg) show both effects off, SSR alone, then planar + SSR. In the street-level view, SSR recovers parts of the lit sign and ring; adding the plane completes the reflection of the ring and display case. The close view shows why the benefit depends on viewpoint and surface finish.
+[Same-build controls](media/rainline/02-switches.jpg) show both effects off, SSR alone, then planar + SSR. In the street-level view, SSR recovers parts of the lit sign and ring; the plane fills in more of the ring and display case where the water collects. The close view shows why the benefit depends on viewpoint and surface finish.
 
-The captures used 1920 x 1080, 2x supersampling, AA 4, Filmic ACES exposure 1.2, the same fog settings, paused animation and the original wet-road maps. Road roughness 0.65, coat weight 1, planar and SSR weights 1, reflection intensity 1.7. Rain particles are hidden for comparison. [Rain enabled](media/rainline/03-rain-on.jpg) is illustrative only; individual particles are not synchronized.
+Both comparisons use the retuned **Wet Asphalt** road, 1920 x 1080 at 2x supersampling, AA 4, Filmic ACES exposure 1.2, the same fog settings and a stopped timeline. Camera-visible rain particles are hidden. [Rainy street and details](media/rainline/03-rain-on.jpg) use separate 4K captures with rain visible.
+
+[Material change only](media/rainline/04-material.jpg) compares the original continuous film with the retuned road on the same integration build, both effects on. Coat mask values outside / inside puddles went from about 0.68 / 1.00 to 0.22 / 0.95. The coat roughness map now uses 0.26 / 0.03 times a material multiplier of 0.85. The original ripple normal stays in place at strength 0.05 instead of 0.02. The asphalt keeps roughness 0.65, base and detail normal strengths 0.85 and 0.08. Coat, planar and SSR weights stay at 1, reflection intensity at 1.7. These are scene settings, not new shader defaults.
 
 | View | 0.1.1 vs both off: changed pixels / max channel delta | 0.1.1 vs both on: pixels over 8/255 |
 | --- | ---: | ---: |
-| Wide | 367 / 1 | 222,179 |
-| Street level | 99 / 1 | 496,983 |
-| Close | 25 / 1 | 157,904 |
+| Wide | 33,914 / 1 | 171,949 |
+| Street level | 1,784 / 1 | 431,984 |
+| Close | 9 / 1 | 116,117 |
 
-Counts use the original PNGs (2,073,600 pixels, any RGB channel), not the JPEG boards. They describe the area affected, not a quality score or an acceptance threshold. Separate launches differed in requested camera depth modes and were not bit-identical. Use the same-build controls to isolate the passes.
+Counts use the original PNGs (2,073,600 pixels, any RGB channel), not the JPEG boards. They describe the area affected, not a quality score or an acceptance threshold. Both runs reported camera depth mode `Depth`. With both effects off, no RGB channel differed by more than one code value between launches. Use the same-build controls to isolate the passes.
+
+**Capture note:** the [cover](media/rainline/00-rainline.jpg) was shot at 3840 x 2160 with 2x supersampling. At one other angle, 4K with 2x supersampling produced black streaks on the white plinth with SSR and a dark patch on the road even with SSR off. The same angle at native 4K avoided both. Some low shots also show black speckles on the bottles with SSR. The causes are not yet established; compare the road separately from the display case.
 
 ## Source build and checks
 
