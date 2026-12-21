@@ -7,6 +7,18 @@ namespace TomRenderInfrastructure
     public static class UnityCameraHub
     {
         public const int ProtocolVersion = 1;
+        public static int PlanarProtocol { get { return 2; } }
+        public static IDisposable RegisterPlanar(object owner, Func<Material,bool> receiver, Action<RenderContext> begin,
+            Action<RenderContext,bool> end,out RendererInterest interest){
+            interest=SceneDiscovery.WatchShaders("Planar receivers",receiver);
+            try{return new PlanarLease(interest,Register(owner,"Planar reflections",250,null,begin,end));}
+            catch{interest.Dispose();throw;}
+        }
+        sealed class PlanarLease:IDisposable{
+            RendererInterest interest; IDisposable callbacks;
+            internal PlanarLease(RendererInterest i,IDisposable c){interest=i;callbacks=c;}
+            public void Dispose(){if(callbacks==null)return;callbacks.Dispose();callbacks=null;interest.Dispose();interest=null;}
+        }
         static readonly RenderCoordinator coordinator = new RenderCoordinator();
         static readonly SceneColorRouter colorRoutes = new SceneColorRouter(coordinator);
         static bool attached;
