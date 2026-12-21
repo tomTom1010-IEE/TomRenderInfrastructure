@@ -1,39 +1,60 @@
 # Tom Render Infrastructure
 
-Shared source, build and local staging home for Tom's KKS rendering helpers.
-The source migration preserves existing runtime behavior and identities. It is
-**not a new combined plugin, a shader release, or an installer**.
+KKS rendering services for Studio: room lighting, wet roads, mirrors and
+screen-space reflections. Windows, Unity 2019.4, built-in Forward, D3D11.
 
-**Install first:** [KKS 0.1.1 release](https://github.com/tomTom1010-IEE/TomRenderInfrastructure/releases/tag/v0.1.1)
-then install the separate [TomX](https://github.com/tomTom1010-IEE/TomshadersX/releases)
-and/or [TomBSDF](https://github.com/tomTom1010-IEE/TomBSDF/releases) shader packs.
-Shader releases no longer bundle these DLLs. Install this base **once**, not once
-per shader project. See [installation and upgrades](INSTALL.md).
+**[Get 0.2.0](https://github.com/tomTom1010-IEE/TomRenderInfrastructure/releases/tag/v0.2.0)** · [Compare the Rainline captures](https://tomtom1010-iee.github.io/TomBSDF/#reflections) · [Installation and upgrades](INSTALL.md)
 
-**KKS resource update:** after installing the base, replace its older `tom.lightingprobes` zipmod with [Tom Lighting Probes 0.2.6](https://github.com/tomTom1010-IEE/TomRenderInfrastructure/releases/tag/lighting-probes-v0.2.6). This fixes the 512 Standard and SH Standard items without changing any DLLs or MaterialEditor. [Details](resources/lighting-probes/README.md).
+1. Install the [base ZIP](https://github.com/tomTom1010-IEE/TomRenderInfrastructure/releases/download/v0.2.0/TomRenderInfrastructure-KKS-0.2.0.zip) once. It includes Core, the shared helpers and Lighting Probes 0.2.6. Remove older copies of the same zipmod GUID.
+2. Install [TomBSDF 0.2.1](https://github.com/tomTom1010-IEE/TomBSDF/releases/tag/v0.2.1-infra.2) for reflection receivers. Keep your existing 0.2.1 if already installed. [TomX](https://github.com/tomTom1010-IEE/TomshadersX/releases) is a separate character pack.
+3. For planar and screen-space reflections add the [optional Reflections ZIP](https://github.com/tomTom1010-IEE/TomRenderInfrastructure/releases/download/v0.2.0/TomRenderInfrastructure-KKS-Reflections-0.2.0.zip). It contains two provider DLLs, not another Core. Neither effect is forced on existing scenes.
 
-**Status:** version 0.1.1 fixes the scene-size-dependent discovery overhead in
-0.1.0. The shared registry, BSDF, Probe and TomX migration passed Editor and
-controlled KKS Studio regression on 29 October 2026. In the supplied large-scene
-test, active-service performance recovered from about 4.52 to 60.21 FPS. These
-are local measurements, not a universal frame-rate guarantee. Existing shader
-packs and resource Bundles are unchanged; no Shader/Bundle rebuild is required.
-See [runtime integration](docs/Runtime-Integration.md),
-[live regression scope](docs/Live-Regression.md) and
-[release preparation](docs/Push-Readiness.md). Broader compatibility/performance
-qualification remains separate. No shader edits, Bundle rebuild or KK adaptation
-occurred in this test. The SceneEffects DOF prototype is a separate opt-in download.
+## Reflections in Studio
+
+[Install and use](docs/Reflections-Install.md) · [中文使用指南](docs/Reflections-Studio-Guide.zh-CN.md) · [Scene parameters](docs/Reflection-Parameters.md) · [Material parameters](https://tomtom1010-iee.github.io/TomBSDF/Reference.html#reflections)
+
+For wet roads, mirrors or water, add **Tom Lighting > Reflections > Planar
+Reflection Surface**. Align it to the receiver, match the material group and
+raise `PlanarReflectionWeight`. Add **Screen Space Reflection Settings** for
+other glossy surfaces. Unused coverage passes to local probes and then sky.
+SH volumes supply diffuse light, not mirror images.
+
+**Only seeing sky in an interior?** Some scenery shares the character layer.
+Newly added Tom reflection probes and SH volumes now start at
+`ProbeCapturePreset = 1`. Existing cards keep their choice. Set it to 1 on
+each affected item and toggle `ProbeRefresh` once. This includes characters
+too. Changing the interval or background cannot recover excluded walls.
+
+For development, see
+[source build and checks](docs/Reflections-Install.md#source-build-and-checks).
+
+## Rainline comparison
+
+[![Rainline at street level: the red ring reflected in a puddle, individual ripples and rough asphalt](docs/media/rainline/00-rainline.jpg)](docs/media/rainline/00-rainline.jpg)
+
+[Wet asphalt close-up](docs/media/rainline/05-wet-asphalt.jpg) · [Street and details](docs/media/rainline/03-rain-on.jpg) · [Continuous film vs. puddles](docs/media/rainline/04-material.jpg)
+
+**Left: published Infrastructure 0.1.1. Right: planar + SSR enabled.**
+Both use the same TomBSDF 0.2.1, Lighting Probes 0.2.6, lights, camera,
+retuned road and probe presets. In the lower view, the red ring reflects in
+the puddle while the rougher asphalt breaks up the display case reflection.
+The main shot has rain enabled. The controlled views below hide random rain
+particles. All are Studio captures.
+
+[![Rainline wide and street-level views, published service on the left and the optional provider on the right](docs/media/rainline/01-release.jpg)](docs/media/rainline/01-release.jpg)
+
+[Off / SSR / planar + SSR](docs/media/rainline/02-switches.jpg) · [Capture settings and limitations](docs/Reflections-Install.md#rainline-comparison)
 
 ## Components
 
-**Upgrade from 0.1.0:** replace the complete base DLL cohort and, if installed,
-the matching optional DOF prototype pair. Keep configuration and saved scenes.
+**Upgrading from 0.1.x:** replace the complete base and remove older copies of Lighting Probes. Keep configuration and saved scenes.
 Per-plugin versions and identities stay unchanged; use the suite version and
 checksums to identify this update. See [Discovery Registry](docs/Discovery-Registry.md)
 for measured scope, notification/fallback latency and separately recorded issues.
 
 | Module | Preserved assemblies | Plugin version | Scope |
 | --- | --- | --- | --- |
+| Reflections | `KKS_TomPlanarReflections`, `TomPlanarReflections.Runtime` | 0.1.0 | Optional planar and screen-space reflections |
 | Probe | `TomProbe.Runtime`, `KKS_TomProbe` | 0.2.2 | Reflection / SH probe controls and capture scheduling |
 | BSDF companion | `TomBSDF.Runtime`, `KKS_TomBSDF` | 0.6.0 | Area lights, quality routing, scene buffers, native-shadow reuse and bounds |
 | TomX Feather | `TomHairFeather` | 0.3.0 | Experimental eye/hair feather helper; external helper Bundle required |
@@ -95,9 +116,10 @@ target. See [Build and Staging](docs/Build-and-Staging.md) before using any outp
 
 ## Downloads And Source
 
-- **Base ZIP:** eight DLLs, matching Feather helper and Probe 0.2.2 resource zipmod.
-- **SceneEffects prototype ZIP:** optional two-DLL DOF add-on; base required.
-- **Authoring ZIP:** preserved Probe/Core Unity assets and metadata for developers,
+- **Base ZIP:** eight DLLs, matching Feather helper and Lighting Probes 0.2.6 resource zipmod.
+- **Reflections ZIP:** optional two-DLL add-on for the 0.2.0 base.
+- **SceneEffects prototype ZIP (separate 0.1.1 download):** optional two-DLL DOF add-on; base required.
+- **Historical authoring ZIP:** preserved Probe/Core Unity assets and metadata for developers,
   not for the game folder. Source equivalents live under `authoring/`; build the
   matching Runtime/Core DLLs first or use the matching authoring download.
 - **Shader packs:** separate TomX/BSDF releases, not included here.

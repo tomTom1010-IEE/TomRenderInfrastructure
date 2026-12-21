@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Studio reflection parameters | Tom Lighting</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:24px 16px;max-width:1140px;font:16px/1.55 system-ui;color:#192521;background:#fff}
+a{color:#066756}h1{font-size:28px}h2{font-size:20px;overflow-wrap:anywhere}p{max-width:90ch}
+input{padding:8px;font:inherit;border:1px solid #647971;width:min(100%,28rem)}
+table{border-collapse:collapse;text-align:left;width:100%;font-size:15px}
+td,th{padding:9px 12px;border-bottom:1px solid #ccd5d2;vertical-align:top}
+thead{background:#e6f1ec}th:first-child{width:30%}td:nth-child(2){width:16%}
+@media(max-width:850px){thead{display:none}table,tbody,tr,th,td{display:block}th:first-child,td:nth-child(2){width:auto}
+th,td{padding:4px 0;border:none;overflow-wrap:anywhere}td:nth-child(2)::before{content:"Range: "}td:nth-child(3)::before{content:"Default: "}tr{padding:10px 0;border-bottom:1px solid #96ada6}}
+[hidden]{display:none}
+</style></head><body><main>
+<h1>Studio reflection parameters</h1>
+<p><a href="https://tomtom1010-iee.github.io/TomBSDF/Reference.html#reflections">BSDF receiver parameters</a> · <a href="https://github.com/tomTom1010-IEE/TomRenderInfrastructure">Infrastructure</a></p>
+<p>Tom Lighting &gt; Probes supplies reflected environments and diffuse SH. Tom Lighting &gt; Reflections requires the optional provider. Ranges are from Lighting Probes 0.2.6. Default means declared ME default; a dash means the prefab supplies the value. Preset 1 on new probes is an entry-plugin override, not a change to the prefab.</p><p>The 256, 512 and 1024 items start at quality 0, 1 and 2. Their size is 10 x 6 x 10 m and their interval is 5 seconds. SH Fast starts at 3 x 2 x 3 samples, Standard at 4 x 3 x 4; both cover 8 x 4 x 8 m and use a 30 second interval. Size and offset are world-aligned.</p>
+<label>Search fields, shaders and descriptions <input type="search" id="search"></label>
+<p role="status" id="count"></p>
+<section><h2>tom/ReflectionProbeControl</h2><table><thead><tr><th>MaterialEditor field</th><th>Range</th><th>Default</th><th>Meaning</th></tr></thead><tbody>
+<tr><th scope='row'>ProbeEnabled</th><td>0 to 1</td><td>-</td><td>Enable both capture requests and lighting contribution. Studio item visibility is an additional gate; it does not modify this saved value.</td></tr>
+<tr><th scope='row'>ProbeIntensity</th><td>0 to 8</td><td>-</td><td>Lighting multiplier, 0 to 8. Applies without recapture. SH affects diffuse indirect only; reflection uses native probe intensity.</td></tr>
+<tr><th scope='row'>ProbePriority</th><td>0 to 100</td><td>-</td><td>Higher values take precedence in overlapping bounds. SH selects one volume per renderer; this is not a multi-volume per-pixel blend.</td></tr>
+<tr><th scope='row'>ProbeGroup</th><td>0 to 999</td><td>-</td><td>Integer group number, 0 to 999. Used by RefreshScope=1; it does not restrict which objects receive lighting.</td></tr>
+<tr><th scope='row'>ProbeRefreshScope</th><td>0 to 2</td><td>-</td><td>0 current item; 1 enabled items with the same group number; 2 all enabled Tom probes. SH finishes before reflection in a shared refresh batch.</td></tr>
+<tr><th scope='row'>ProbeRefresh</th><td>0 to 1</td><td>-</td><td>Change 0 to 1 or 1 to 0 to request one capture. Loading saved values does not replay this command. Never auto-reset this value.</td></tr>
+<tr><th scope='row'>ProbeUpdateMode</th><td>0 to 3</td><td>-</td><td>0 load only; 1 debounce position/configuration changes; 2 timed updates; 3 manual. Capture settings changes invalidate data in every mode. Rotation and scale are ignored.</td></tr>
+<tr><th scope='row'>ProbeCaptureOnLoad</th><td>0 to 1</td><td>-</td><td>Wait for stable restored material settings, then capture on load/enable. A late restored sky invalidates the capture automatically. Scene files store settings, not captured cubemaps/SH atlases.</td></tr>
+<tr><th scope='row'>ProbeInterval</th><td>0.5 to 3600</td><td>-</td><td>Seconds between requests, not a guaranteed completion period. Requests coalesce while busy. SH minimum is 5 seconds.</td></tr>
+<tr><th scope='row'>ProbeNearClip</th><td>0.01 to 100</td><td>-</td><td>Near clipping plane for every capture face. Not a spherical radius or reliable self-exclusion. Use capture layers to omit characters.</td></tr>
+<tr><th scope='row'>ProbeFarClip</th><td>0.02 to 2000</td><td>-</td><td>Far clipping plane in world units for each capture face. Clamped above NearClip; a small value omits distant environment.</td></tr>
+<tr><th scope='row'>ProbeShadowDistance</th><td>0 to 500</td><td>-</td><td>Maximum shadow distance during capture. Does not change the main view&#39;s shadow-distance setting.</td></tr>
+<tr><th scope='row'>ProbeCapturePreset</th><td>0 to 2</td><td>-</td><td>0 excludes Chara and Action/Chara, including scenery on those layers. 1 includes them and characters. 2 uses custom masks. New placements start at 1 in the integration build; old cards and ME Reset retain the prefab default 0.</td></tr>
+<tr><th scope='row'>ProbeMaskLow</th><td>0 to 65535</td><td>-</td><td>Custom mask, bits 0-15 as an unsigned integer. Used only by CapturePreset=2. Values are rounded.</td></tr>
+<tr><th scope='row'>ProbeMaskHigh</th><td>0 to 65535</td><td>-</td><td>Custom mask, bits 16-31 as an unsigned integer. Used only by CapturePreset=2. Split halves avoid float precision loss.</td></tr>
+<tr><th scope='row'>ProbeSkybox</th><td>0 to 1</td><td>-</td><td>1 snapshots RenderSettings.skybox, including exposure and rotation, for all capture faces; 0 uses the linear HDR Background Color. Does not bake main-camera postprocessing.</td></tr>
+<tr><th scope='row'>ProbeBackground</th><td>Color</td><td>-</td><td>Linear RGB clear color when sky is disabled or missing. HDR capture can preserve values above 1.</td></tr>
+<tr><th scope='row'>ProbeSizeX</th><td>0.01 to 1000</td><td>-</td><td>World-axis X extent of the influence bounds. Ignores item/parent rotation and scale; changing SH bounds requires recapture.</td></tr>
+<tr><th scope='row'>ProbeSizeY</th><td>0.01 to 1000</td><td>-</td><td>World-axis Y extent of the influence bounds. Ignores item/parent rotation and scale; changing SH bounds requires recapture.</td></tr>
+<tr><th scope='row'>ProbeSizeZ</th><td>0.01 to 1000</td><td>-</td><td>World-axis Z extent of the influence bounds. Ignores item/parent rotation and scale; changing SH bounds requires recapture.</td></tr>
+<tr><th scope='row'>ProbeOffsetX</th><td>-1000 to 1000</td><td>-</td><td>World-axis X offset from the item&#39;s world position. Ignores item rotation and scale.</td></tr>
+<tr><th scope='row'>ProbeOffsetY</th><td>-1000 to 1000</td><td>-</td><td>World-axis Y offset from the item&#39;s world position. Ignores item rotation and scale.</td></tr>
+<tr><th scope='row'>ProbeOffsetZ</th><td>-1000 to 1000</td><td>-</td><td>World-axis Z offset from the item&#39;s world position. Ignores item rotation and scale.</td></tr>
+<tr><th scope='row'>ProbeQuality</th><td>0 to 2</td><td>-</td><td>0=256, 1=512, 2=1024 pixels per face. Rounded and clamped; no reimport required.</td></tr>
+<tr><th scope='row'>ProbeHDR</th><td>0 to 1</td><td>-</td><td>HDR capture. Changing HDR rebuilds the internal runtime probe and requests a new capture; the Studio item is retained.</td></tr>
+<tr><th scope='row'>ProbeBoxProjection</th><td>0 to 1</td><td>-</td><td>Unity box-projected reflection using the explicit world bounds. Requires receiver shader support.</td></tr>
+<tr><th scope='row'>ProbeBlendDistance</th><td>0 to 100</td><td>-</td><td>Native reflection blend distance at the volume boundary, in world units. Requires receiver shader support.</td></tr>
+<tr><th scope='row'>ProbeTimeSlicing</th><td>0 to 2</td><td>-</td><td>0=AllFacesAtOnce, 1=IndividualFaces, 2=NoTimeSlicing. Applied on the next capture. NoTimeSlicing can stall a frame.</td></tr>
+</tbody></table></section>
+<section><h2>tom/SHVolumeControl</h2><table><thead><tr><th>MaterialEditor field</th><th>Range</th><th>Default</th><th>Meaning</th></tr></thead><tbody>
+<tr><th scope='row'>ProbeEnabled</th><td>0 to 1</td><td>-</td><td>Enable both capture requests and lighting contribution. Studio item visibility is an additional gate; it does not modify this saved value.</td></tr>
+<tr><th scope='row'>ProbeIntensity</th><td>0 to 8</td><td>-</td><td>Lighting multiplier, 0 to 8. Applies without recapture. SH affects diffuse indirect only; reflection uses native probe intensity.</td></tr>
+<tr><th scope='row'>ProbePriority</th><td>0 to 100</td><td>-</td><td>Higher values take precedence in overlapping bounds. SH selects one volume per renderer; this is not a multi-volume per-pixel blend.</td></tr>
+<tr><th scope='row'>ProbeGroup</th><td>0 to 999</td><td>-</td><td>Integer group number, 0 to 999. Used by RefreshScope=1; it does not restrict which objects receive lighting.</td></tr>
+<tr><th scope='row'>ProbeRefreshScope</th><td>0 to 2</td><td>-</td><td>0 current item; 1 enabled items with the same group number; 2 all enabled Tom probes. SH finishes before reflection in a shared refresh batch.</td></tr>
+<tr><th scope='row'>ProbeRefresh</th><td>0 to 1</td><td>-</td><td>Change 0 to 1 or 1 to 0 to request one capture. Loading saved values does not replay this command. Never auto-reset this value.</td></tr>
+<tr><th scope='row'>ProbeUpdateMode</th><td>0 to 3</td><td>-</td><td>0 load only; 1 debounce position/configuration changes; 2 timed updates; 3 manual. Capture settings changes invalidate data in every mode. Rotation and scale are ignored.</td></tr>
+<tr><th scope='row'>ProbeCaptureOnLoad</th><td>0 to 1</td><td>-</td><td>Wait for stable restored material settings, then capture on load/enable. A late restored sky invalidates the capture automatically. Scene files store settings, not captured cubemaps/SH atlases.</td></tr>
+<tr><th scope='row'>ProbeInterval</th><td>5 to 3600</td><td>-</td><td>Seconds between requests, not a guaranteed completion period. Requests coalesce while busy. SH minimum is 5 seconds.</td></tr>
+<tr><th scope='row'>ProbeNearClip</th><td>0.01 to 100</td><td>-</td><td>Near clipping plane for every capture face. Not a spherical radius or reliable self-exclusion. Use capture layers to omit characters.</td></tr>
+<tr><th scope='row'>ProbeFarClip</th><td>0.02 to 2000</td><td>-</td><td>Far clipping plane in world units for each capture face. Clamped above NearClip; a small value omits distant environment.</td></tr>
+<tr><th scope='row'>ProbeShadowDistance</th><td>0 to 500</td><td>-</td><td>Maximum shadow distance during capture. Does not change the main view&#39;s shadow-distance setting.</td></tr>
+<tr><th scope='row'>ProbeCapturePreset</th><td>0 to 2</td><td>-</td><td>0 excludes Chara and Action/Chara, including scenery on those layers. 1 includes them and characters. 2 uses custom masks. New placements start at 1 in the integration build; old cards and ME Reset retain the prefab default 0.</td></tr>
+<tr><th scope='row'>ProbeMaskLow</th><td>0 to 65535</td><td>-</td><td>Custom mask, bits 0-15 as an unsigned integer. Used only by CapturePreset=2. Values are rounded.</td></tr>
+<tr><th scope='row'>ProbeMaskHigh</th><td>0 to 65535</td><td>-</td><td>Custom mask, bits 16-31 as an unsigned integer. Used only by CapturePreset=2. Split halves avoid float precision loss.</td></tr>
+<tr><th scope='row'>ProbeSkybox</th><td>0 to 1</td><td>-</td><td>1 snapshots RenderSettings.skybox, including exposure and rotation, for all capture faces; 0 uses the linear HDR Background Color. Does not bake main-camera postprocessing.</td></tr>
+<tr><th scope='row'>ProbeBackground</th><td>Color</td><td>-</td><td>Linear RGB clear color when sky is disabled or missing. HDR capture can preserve values above 1.</td></tr>
+<tr><th scope='row'>ProbeSizeX</th><td>0.01 to 1000</td><td>-</td><td>World-axis X extent of the influence bounds. Ignores item/parent rotation and scale; changing SH bounds requires recapture.</td></tr>
+<tr><th scope='row'>ProbeSizeY</th><td>0.01 to 1000</td><td>-</td><td>World-axis Y extent of the influence bounds. Ignores item/parent rotation and scale; changing SH bounds requires recapture.</td></tr>
+<tr><th scope='row'>ProbeSizeZ</th><td>0.01 to 1000</td><td>-</td><td>World-axis Z extent of the influence bounds. Ignores item/parent rotation and scale; changing SH bounds requires recapture.</td></tr>
+<tr><th scope='row'>ProbeOffsetX</th><td>-1000 to 1000</td><td>-</td><td>World-axis X offset from the item&#39;s world position. Ignores item rotation and scale.</td></tr>
+<tr><th scope='row'>ProbeOffsetY</th><td>-1000 to 1000</td><td>-</td><td>World-axis Y offset from the item&#39;s world position. Ignores item rotation and scale.</td></tr>
+<tr><th scope='row'>ProbeOffsetZ</th><td>-1000 to 1000</td><td>-</td><td>World-axis Z offset from the item&#39;s world position. Ignores item rotation and scale.</td></tr>
+<tr><th scope='row'>SHGridX</th><td>2 to 8</td><td>-</td><td>Sample count on world axis X, rounded to 2 through 8. Total capture cost is GridX times GridY times GridZ.</td></tr>
+<tr><th scope='row'>SHGridY</th><td>2 to 8</td><td>-</td><td>Sample count on world axis Y, rounded to 2 through 8. Total capture cost is GridX times GridY times GridZ.</td></tr>
+<tr><th scope='row'>SHGridZ</th><td>2 to 8</td><td>-</td><td>Sample count on world axis Z, rounded to 2 through 8. Total capture cost is GridX times GridY times GridZ.</td></tr>
+<tr><th scope='row'>SHCaptureQuality</th><td>0 to 3</td><td>-</td><td>0=8, 1=16, 2=32, 3=64 pixels per cubemap face. This controls SH integration quality, not spatial sample count.</td></tr>
+<tr><th scope='row'>SHEdgeFade</th><td>0 to 0.49</td><td>-</td><td>Boundary fade as a fraction of volume size, 0 to 0.49. Blends custom diffuse back to the receiver&#39;s normal indirect lighting.</td></tr>
+<tr><th scope='row'>SHSamplesPerFrame</th><td>1 to 4</td><td>-</td><td>Per-volume requested sample budget, also limited by the plugin global budget. Each sample renders six faces plus synchronous CPU readback.</td></tr>
+<tr><th scope='row'>ProbeOcclusionCulling</th><td>0 to 1</td><td>-</td><td>Use baked scene occlusion culling during SH capture. Disable to diagnose incorrectly omitted geometry.</td></tr>
+</tbody></table></section>
+<section><h2>tom/PlanarReflectionControl</h2><table><thead><tr><th>MaterialEditor field</th><th>Range</th><th>Default</th><th>Meaning</th></tr></thead><tbody>
+<tr><th scope='row'>PlanarPlaneEnabled</th><td>0 to 1</td><td>1</td><td>Turn this plane on or off. Only one eligible plane wins per camera.</td></tr>
+<tr><th scope='row'>PlanarPlaneWidth</th><td>0.01 to 1000</td><td>10</td><td>Coverage on local X, in meters before carrier scaling.</td></tr>
+<tr><th scope='row'>PlanarPlaneLength</th><td>0.01 to 1000</td><td>10</td><td>Coverage on local Z. The local +Y side faces the viewer.</td></tr>
+<tr><th scope='row'>PlanarHeightTolerance</th><td>0.001 to 2</td><td>0.05</td><td>Maximum receiver distance from the surface in meters. Keep small around adjacent floors.</td></tr>
+<tr><th scope='row'>PlanarEdgeFade</th><td>0 to 10</td><td>0.25</td><td>Fade at the authored extent in meters, not at the screen edge.</td></tr>
+<tr><th scope='row'>PlanarPlaneGroup</th><td>0 to 65535</td><td>0</td><td>Match the receiver material PlanarReflectionGroup. Group 0 is valid.</td></tr>
+<tr><th scope='row'>PlanarPlanePriority</th><td>-32768 to 32767</td><td>0</td><td>Higher priority wins among eligible planes. Unselected receivers use lower tiers.</td></tr>
+<tr><th scope='row'>PlanarNear</th><td>0 to 10000</td><td>0</td><td>Near limit in meters from reflected eye to hit. Zero disables near rejection.</td></tr>
+<tr><th scope='row'>PlanarFar</th><td>0 to 10000</td><td>0</td><td>Far limit in meters from reflected eye to hit. Zero is unlimited.</td></tr>
+<tr><th scope='row'>PlanarNearFade</th><td>0 to 10000</td><td>0.5</td><td>Near transition width in meters. Rejected coverage falls through to the remaining tiers.</td></tr>
+<tr><th scope='row'>PlanarFarFade</th><td>0 to 10000</td><td>2</td><td>Far transition width in meters beyond the far limit. Width zero gives a hard boundary.</td></tr>
+<tr><th scope='row'>PlanarClipBias</th><td>0.0001 to 0.1</td><td>0.01</td><td>Clip plane offset in meters. This is not a distance limit.</td></tr>
+<tr><th scope='row'>PlanarCaptureLayersLo</th><td>0 to 65535</td><td>65535</td><td>Mirror layer bits 0 to 15 as an unsigned integer.</td></tr>
+<tr><th scope='row'>PlanarCaptureLayersHi</th><td>0 to 65535</td><td>65535</td><td>Mirror layer bits 16 to 31 as an unsigned integer.</td></tr>
+<tr><th scope='row'>PlanarContentMode</th><td>0 to 1</td><td>1</td><td>1 includes supported ordinary transparencies. 0 includes opaque and cutout only.</td></tr>
+<tr><th scope='row'>PlanarIncludeRain</th><td>0 to 1</td><td>0</td><td>Enable supported rain and soft particles. Rename the All Rain selector material to restrict it to a scene root.</td></tr>
+<tr><th scope='row'>PlanarAdaptive</th><td>0 to 1</td><td>1</td><td>Use measured mirror GPU time to move between live scales 0.5, 0.375 and 0.25. No valid timing uses 0.5.</td></tr>
+<tr><th scope='row'>PlanarBudget</th><td>0.25 to 32</td><td>6</td><td>Live mirror and mip target in milliseconds. Not a hard limit. No content is removed when over budget.</td></tr>
+<tr><th scope='row'>PlanarRealtimeScale</th><td>0.25 to 1</td><td>0.5</td><td>Fixed live resolution ratio when adaptive scaling is disabled. Captures ignore it.</td></tr>
+<tr><th scope='row'>PlanarUpdateInterval</th><td>1 to 4</td><td>1</td><td>Live frames between updates. 1 is smoothest. Higher values can lag moving subjects. Captures always refresh.</td></tr>
+</tbody></table></section>
+<section><h2>tom/ScreenReflectionControl</h2><table><thead><tr><th>MaterialEditor field</th><th>Range</th><th>Default</th><th>Meaning</th></tr></thead><tbody>
+<tr><th scope='row'>ScreenReflectionEnabled</th><td>0 to 1</td><td>1</td><td>Enable screen tracing. No settings item means no SSR.</td></tr>
+<tr><th scope='row'>ScreenReflectionLiveScale</th><td>0.25 to 1</td><td>0.5</td><td>Live trace resolution relative to the camera source. Captures trace at full resolution.</td></tr>
+<tr><th scope='row'>ScreenReflectionSteps</th><td>8 to 128</td><td>64</td><td>Live linear trace step count. Supported screenshots and recordings use 128.</td></tr>
+<tr><th scope='row'>ScreenReflectionDistance</th><td>0.1 to 100</td><td>24</td><td>Maximum live trace distance in meters. Supported captures use 100 m.</td></tr>
+<tr><th scope='row'>ScreenReflectionThickness</th><td>0.01 to 1</td><td>0.25</td><td>Depth hit tolerance in meters. Large values can accept false hits; very small values can miss. Preserved for captures.</td></tr>
+</tbody></table></section>
+</main>
+<script>
+const input = document.querySelector('#search');
+function filter() {
+  const query = input.value.trim().toLowerCase();
+  let total = 0;
+  for (const section of document.querySelectorAll('section')) {
+    const matchesShader = section.querySelector('h2').textContent.toLowerCase().includes(query);
+    let visible = 0;
+    for (const row of section.querySelectorAll('tbody tr')) {
+      row.hidden = !matchesShader && !row.textContent.toLowerCase().includes(query);
+      if (!row.hidden) visible++;
+    }
+    section.hidden = !visible;
+    total += visible;
+  }
+  document.querySelector('#count').textContent = total + ' matching fields';
+}
+input.addEventListener('input', filter);
+filter();
+</script></body></html>

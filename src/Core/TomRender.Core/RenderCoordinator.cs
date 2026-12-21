@@ -4,7 +4,7 @@ using System.Collections.Generic;
 namespace TomRenderInfrastructure
 {
     [Flags]
-    public enum CameraRole { View = 1, SceneView = 2, Preview = 4, Reflection = 8, Probe = 16, Capture = 32 }
+    public enum CameraRole { View = 1, SceneView = 2, Preview = 4, Reflection = 8, Probe = 16, Capture = 32, Planar = 64 }
     public enum RenderPhase { Prepared, Rendering, Completed, Aborted, CallbackFault, Registered, Unregistered }
 
     public sealed class RenderContext

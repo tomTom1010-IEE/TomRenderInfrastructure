@@ -18,6 +18,24 @@ namespace TomRenderInfrastructure
         sealed class ShaderInfo { public string name; public int epoch; public ulong mask; }
         struct Walk { public Transform transform; public int child; public bool read; }
         static readonly List<RendererInterest> interests = new List<RendererInterest>();
+        static RendererInterest queueInterest;
+        static int queueUsers;
+        // Render queue is a material override, not a shader identity.
+        public static IDisposable WatchTransparentQueue(out RendererInterest interest){
+            if(queueInterest==null)queueInterest=WatchShaders("Transparent queue",Never);
+            ++queueUsers;interest=queueInterest;return new QueueLease();
+        }
+        static bool Never(Material m){return false;}
+        sealed class QueueLease:IDisposable{
+            bool disposed;public void Dispose(){if(disposed)return;disposed=true;
+                if(--queueUsers==0){var q=queueInterest;queueInterest=null;q.Dispose();}}
+        }
+        // Explicit demand transition, never a per-view search. Start a complete fresh
+        // walk even if a background pass had already passed the newly populated roots.
+        public static bool PrimeLoadedHierarchy(){
+            if(!IsNeeded || UnityCameraHub.Coordinator.ActiveDepth!=0)return false;
+            StartPass();while(scanning)Step();return true;
+        }
         static readonly Dictionary<Renderer, Record> records = new Dictionary<Renderer, Record>();
         static readonly List<Record> all = new List<Record>(), watched = new List<Record>();
         static readonly List<Renderer> renderers = new List<Renderer>(), nodeRenderers = new List<Renderer>();
@@ -110,6 +128,7 @@ namespace TomRenderInfrastructure
                     if (interests[i].classifier(material)) value.mask |= interests[i].bit;
                 value.epoch = classifierEpoch;
             }
+            if(queueInterest!=null && material.renderQueue>2500 && material.renderQueue<4000)return value.mask|queueInterest.bit;
             return value.mask;
         }
         static bool SceneObject(Component component)

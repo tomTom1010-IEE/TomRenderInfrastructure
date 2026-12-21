@@ -11,6 +11,26 @@ build contract; its historical status string is not the public release status.
 
 ## Maintainer Procedure
 
+### 0.2.0 Studio Reflections
+
+Use clean checkouts of this repository and TomBSDF. This command is for
+maintainers with the reviewed binary inputs, not a source build. It verifies
+the original 0.1.1 base, the qualified five-file capture cohort and the tested
+new-probe entry by SHA-256. A rebuild is not assumed to be identical.
+
+```powershell
+python -B packaging/package_reflections.py `
+  --base <original-0.1.1-base-zip> --tested <qualified-native-window-zip> `
+  --probe artifacts/bin/KKS_TomProbe/Release/KKS_TomProbe.dll `
+  --bsdf <TomBSDF-checkout> --output artifacts/publication/reflections-0.2.0
+```
+
+The output contains two sets of checksums. Infrastructure ships the shared
+base with Lighting Probes 0.2.6 and a separate pair of optional DLLs. TomBSDF
+ships the unchanged 0.2.1 zipmod and a standalone offline copy of the showcase.
+Each archive has an internal manifest and payload hashes and is read back in
+full. No raw captures, tool DLLs, game folders or user cards are packaged.
+
 ### 0.1.1 Registry Update
 
 This patch uses `distribution/0.1.1.json`, not the historical 0.1.0 lock. Its

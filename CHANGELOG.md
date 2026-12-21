@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.2.0 - Studio reflections
+
+- Ship the shared Core with capture scheduling, reflection targets and mip leases.
+  Planar and screen-space reflections are an optional, separate pair of DLLs.
+- Include Lighting Probes 0.2.6. New probes and SH volumes use capture preset 1
+  so rooms on character layers are visible. Existing scenes keep their choices.
+- Support per-surface blending with TomBSDF 0.2.1: a bound plane, screen hits,
+  local probes, then sky. No scene item is added automatically.
+- Recapture at screenshot quality for supported Screencap outputs. Separate
+  equal-size offscreen shadow masks with an internal two-column margin.
+- Add the Studio guide, parameter reference and matched Rainline captures.
+  See [capture limitations](docs/Reflections-Install.md#rainline-comparison).
+
 ## 0.1.1 - 2026-10-29
 
 - Replace per-camera global renderer searches with shared shader-interest views,
