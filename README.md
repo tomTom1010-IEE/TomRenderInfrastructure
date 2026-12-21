@@ -24,6 +24,42 @@ See [runtime integration](docs/Runtime-Integration.md),
 qualification remains separate. No shader edits, Bundle rebuild or KK adaptation
 occurred in this test. The SceneEffects DOF prototype is a separate opt-in download.
 
+## Reflections in Studio (integration branch)
+
+The public base above includes the probe service, **not** the optional planar/SSR
+provider. This branch adds a matching Core, a pair of optional reflection DLLs
+and an updated Probe entry. It uses the existing **TomBSDF 0.2.1** and **Lighting
+Probes 0.2.6** resources. The resource packs alone do not turn on a mirror.
+
+[Install and use](docs/Reflections-Install.md) · [中文使用指南](docs/Reflections-Studio-Guide.zh-CN.md) · [Scene parameter reference](docs/Reflection-Parameters.md) · [BSDF material parameters](https://tomtom1010-iee.github.io/TomBSDF/Reference.html#reflections)
+
+For wet roads, mirrors or water, add **Tom Lighting > Reflections > Planar
+Reflection Surface**. Align it to the receiver, match the material group and
+raise `PlanarReflectionWeight`. Add **Screen Space Reflection Settings** for
+other glossy surfaces. Unused coverage passes to local probes and then sky.
+SH volumes supply diffuse light, not mirror images.
+
+**Only seeing sky in an interior?** Some scenery shares the character layer.
+Newly added Tom reflection probes and SH volumes now start at
+`ProbeCapturePreset = 1`. Existing cards keep their choice. Set it to 1 on
+each affected item and toggle `ProbeRefresh` once. This includes characters
+too. Changing the interval or background cannot recover excluded walls.
+
+The integration build is separate from the 0.1.1 packaging scripts. See
+[source build and checks](docs/Reflections-Install.md#source-build-and-checks).
+
+## Rainline comparison
+
+**Left: published Infrastructure 0.1.1. Right: planar + SSR enabled.**
+Both use the same TomBSDF 0.2.1, Lighting Probes 0.2.6, lights, camera,
+wet-road textures and probe presets. Look at the reflected red ring and
+display case in the lower view. These are actual Studio captures, separate
+from the isolated shader gallery.
+
+[![Rainline wide and street-level views, published service on the left and the optional provider on the right](docs/media/rainline/01-release.jpg)](docs/media/rainline/01-release.jpg)
+
+[Off / SSR / planar + SSR](docs/media/rainline/02-switches.jpg) · [With rain](docs/media/rainline/03-rain-on.jpg) · [Capture settings and limitations](docs/Reflections-Install.md#rainline-comparison)
+
 ## Components
 
 **Upgrade from 0.1.0:** replace the complete base DLL cohort and, if installed,

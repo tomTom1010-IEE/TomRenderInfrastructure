@@ -3,6 +3,13 @@
 Version **0.1.1**, 29 October 2026. KKS / Unity 2019.4 Built-in Forward / D3D11.
 This is not a Koikatsu / Unity 5.6 package.
 
+This page describes the published **base**. For current KKS resources, replace
+its 0.2.2 Lighting Probes file with [0.2.6](resources/lighting-probes/README.md)
+and install [TomBSDF 0.2.1](https://github.com/tomTom1010-IEE/TomBSDF/releases/tag/v0.2.1).
+The [optional reflections build](docs/Reflections-Install.md) adds a matched Core
+and provider pair. Its updated Probe entry handles newly placed items separately.
+Do not copy the older base back over these files.
+
 ## Install In This Order
 
 1. Keep the usual BepInEx 5, KKSAPI, Extended Save, Sideloader and MaterialEditor
