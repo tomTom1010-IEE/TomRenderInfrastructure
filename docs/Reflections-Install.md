@@ -2,7 +2,7 @@
 
 [Scene parameters](Reflection-Parameters.md) | [Searchable reference](Reference.html) | [中文指南](Reflections-Studio-Guide.zh-CN.md) | [Material parameters](https://tomtom1010-iee.github.io/TomBSDF/Reference.html#reflections)
 
-For KKS Studio, Unity 2019.4.9f1, Windows D3D11, built-in Forward. The base release has native reflection probes and diffuse SH. This integration branch adds optional planar reflection and screen-space reflection (SSR). No test controller, diagnostic plugin or control script is needed.
+For KKS Studio, Unity 2019.4.9f1, Windows D3D11, built-in Forward. The base release has native reflection probes and diffuse SH. The separate Reflections ZIP adds planar reflection and screen-space reflection (SSR). No test controller, diagnostic plugin or control script is needed.
 
 ## Install or remove
 
@@ -10,13 +10,13 @@ Exit Studio. Back up **only files being replaced**, outside the game. Install [t
 
 | Location relative to the game root | What belongs there |
 | --- | --- |
-| `BepInEx/plugins/TomRenderInfrastructure/` | The matching shared `TomRender.Core.dll` from the integration build. |
+| `BepInEx/plugins/TomRenderInfrastructure/` | The matching shared `TomRender.Core.dll` from the 0.2.0 base. |
 | `BepInEx/plugins/TomBSDF/` | Base `KKS_TomBSDF.dll` and `TomBSDF.Runtime.dll`. |
 | `BepInEx/plugins/TomProbe/` | Base `TomProbe.Runtime.dll` and updated `KKS_TomProbe.dll`. The latter changes the **new item** capture preset, not the resource archive. |
-| `BepInEx/plugins/TomPlanarReflections/` | The optional pair `KKS_TomPlanarReflections.dll` and `TomPlanarReflections.Runtime.dll` from the same integration build as Core. |
-| `mods/` | [TomBSDF 0.2.1](https://github.com/tomTom1010-IEE/TomBSDF/releases/tag/v0.2.1) and [Lighting Probes 0.2.6](https://github.com/tomTom1010-IEE/TomRenderInfrastructure/releases/tag/lighting-probes-v0.2.6). Remove older copies first, including the base's 0.2.2 item pack and any experimental standalone planar resources. |
+| `BepInEx/plugins/TomPlanarReflections/` | The optional pair `KKS_TomPlanarReflections.dll` and `TomPlanarReflections.Runtime.dll` from the 0.2.0 Reflections ZIP. |
+| `mods/` | [TomBSDF 0.2.1](https://github.com/tomTom1010-IEE/TomBSDF/releases/tag/v0.2.1) and [Lighting Probes 0.2.6](https://github.com/tomTom1010-IEE/TomRenderInfrastructure/releases/tag/lighting-probes-v0.2.6). Remove older copies first, including the former 0.2.2 item pack and any experimental standalone planar resources. |
 
-Test a scene copy. Public archives alone do not include the optional pair. To disable one effect, turn off its settings item. To remove both effects, close Studio and remove **only the two optional DLLs**. Native probes and SH continue to work. Keep the shared Core, resource packs, ME and scene files. The settings are ordinary Studio items with ME overrides. Saving without their item pack can lose settings. Do not roll back shared files unless restoring a compatible set.
+Merge the `BepInEx` folder from the [optional Reflections ZIP](https://github.com/tomTom1010-IEE/TomRenderInfrastructure/releases/download/v0.2.0/TomRenderInfrastructure-KKS-Reflections-0.2.0.zip) into the game root after the base. Test a scene copy. To disable one effect, turn off its settings item. To remove both effects, close Studio and remove **only the two optional DLLs**. Native probes and SH continue to work. Keep the shared Core, resource packs, ME and scene files. The settings are ordinary Studio items with ME overrides. Saving without their item pack can lose settings. Do not roll back shared files unless restoring a compatible set.
 
 ## Set up a scene
 
@@ -64,4 +64,4 @@ pwsh -NoProfile -File tests/Probe/Test-NewCapturePreset.ps1
 ./build/Export-ReflectionReference.ps1
 ```
 
-Take only the two provider DLLs and Core from `artifacts/reflections/bin` and the Probe entry from `artifacts/bin/KKS_TomProbe/Release`. The standalone Probe fixture tests the entry logic against substitutes, not a Studio save/reload. Build logs, reference paths, test scripts and local measurements are not install files. The original 0.1.1 release packaging is separate.
+Take only the two provider DLLs and Core from `artifacts/reflections/bin` and the Probe entry from `artifacts/bin/KKS_TomProbe/Release`. The standalone Probe fixture tests the entry logic against substitutes, not a Studio save/reload. Build logs, reference paths, test scripts and local measurements are not install files. See [packaging](../packaging/README.md) for the separate 0.2.0 deliverables.

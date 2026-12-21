@@ -5,7 +5,7 @@
 ## 安装、暂停和卸载
 
 1. 退出 Studio。把将被替换的文件备份到**游戏目录外**；同一个模组不同版本可能文件名不同，不要留下两份。保留已有的 BepInEx、KKAPI、Sideloader、MaterialEditor（已测 4.0.3）、TomBSDF companion 等依赖。
-2. 先装 Infrastructure 0.1.1 基础包，再用 TomBSDF 0.2.1 和 Lighting Probes 0.2.6 替换旧资源。**这两份资源不含平面和 SSR 插件。** 使用集成版时按原路径放入配套的 `TomRender.Core.dll`、反射入口和 Runtime。更新探针默认值的是 `BepInEx/plugins/TomProbe/KKS_TomProbe.dll`，不是 zipmod。不要同时装同 GUID 的两个资源包或早期独立平面包。[安装文件表](Reflections-Install.md)
+2. 先装 [Infrastructure 0.2.0 基础包](https://github.com/tomTom1010-IEE/TomRenderInfrastructure/releases/tag/v0.2.0)（已含 Lighting Probes 0.2.6），再装 [TomBSDF 0.2.1](https://github.com/tomTom1010-IEE/TomBSDF/releases/tag/v0.2.1-infra.2)。已有同版着色器的用户不用重装。要用平面和 SSR，再把同一发行页上 `TomRenderInfrastructure-KKS-Reflections-0.2.0.zip` 的 `BepInEx` 目录合入游戏根目录。新建探针的默认值由基础包的 `KKS_TomProbe.dll` 提供。不要同时保留相同 GUID 的两个资源包或早期独立平面包。[安装文件表](Reflections-Install.md)
 3. 临时关闭某个平面或 SSR：在它自己的 ME 面板把启用项设为 0，设置会保留。停用整个提供插件：退出 Studio，只移走 `BepInEx/plugins/TomPlanarReflections/` 下的 `KKS_TomPlanarReflections.dll` 和 `TomPlanarReflections.Runtime.dll`。这样会同时关闭平面、SSR 和插件提供的自定义环境接受控制。**不要删除共享 Core、两个 zipmod、ME 或场景卡**；保留这些资源时，载体能随场景另存，再装回插件后继续使用。要回滚共享文件，请恢复备份。
 
 ## 先让房间被探针拍到
@@ -46,7 +46,7 @@
 | 水波 | 沿用原水波法线，`CoatNormalScale` 从 0.02 调到 0.05，`CoatNormalBaseBlend` 0。水波来自材质，和是否让雨粒子进入镜像是两件事。 |
 | 反射 | 折射率 `CoatIOR` 1.333，总强度 `ReflectionIntensity` 1.7。平面组号 1，平面和 SSR 的接受权重均为 1。 |
 
-[上一个发行版与集成版](media/rainline/01-release.jpg)两边都用了这套新材质。低机位看店面红环和白色展柜的下方：[同版开关图](media/rainline/02-switches.jpg)从左到右依次是探针和天空、加上 SSR、再加平面反射。为排除随机雨丝，这两组对照都隐藏了雨粒子。[雨夜展示图](media/rainline/03-rain-on.jpg)则保留了场景降雨。
+[0.1.1 与新版](media/rainline/01-release.jpg)两边都用了这套新材质。低机位看店面红环和白色展柜的下方：[同版开关图](media/rainline/02-switches.jpg)从左到右依次是探针和天空、加上 SSR、再加平面反射。为排除随机雨丝，这两组对照都隐藏了雨粒子。[雨夜展示图](media/rainline/03-rain-on.jpg)则保留了场景降雨。
 
 ## 不放镜面的亮面：添加 SSR
 
@@ -85,6 +85,8 @@
 原版 BepisPlugins Screencap 和 OfflineReShade 分支版都支持 F11、渲染截图、None / blackout / rgAlpha 及 4K/2×。录像请选择 **VideoExport → Screencap → Normal**。仅分支版支持 **Ctrl+F10 颜色＋深度导出**及 **Normal + Depth** 录像；普通截图和 Normal 录像不会逐帧导出深度。一次只装一版 Screencap。Builtin / ReShade 录像后端、360 和 3D 不在支持范围内。
 
 每个支持的输出都重新渲染。SSR 按**实际源尺寸**全分辨率、**128 步、100 米**追踪：4K/2× 若渲染源是 7680 × 4320，SSR 也按该尺寸。平面沿用截图质量（常规镜像约封顶 4K），不使用实时预算、比例或隔帧。材质强度、遮罩、SSR 厚度和平面远近范围都保留。低档预览里没追到的远物可能在截图里出现，这是追踪范围变长，不是改了材质。高分辨率需要更多显存。
+
+**局部黑斑**：Rainline 个别低机位开启 SSR 后，玻璃瓶或白色展台上会有黑点或黑条。有一处 4K/2× 的路面发黑，关闭 SSR 仍存在，改用同机位 4K/1× 后消失。遇到类似情况可先试原生 4K 或略微调整机位。
 
 ## 常见边缘问题
 
