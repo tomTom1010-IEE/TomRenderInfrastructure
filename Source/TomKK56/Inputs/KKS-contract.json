@@ -1,0 +1,282 @@
+{
+  "TomBSDF": {
+    "guid": "tom.Shaders.BSDF",
+    "version": "0.2.1",
+    "shaders": {
+      "tom/RectAreaLight": {
+        "source": "a_RectAreaLightME",
+        "bundle": "chara/tom/me/rect_control_source.unity3d",
+        "properties": 8,
+        "contract": "174ecfbaf70066bddf3074ea03b897c14915c0c610d5491e24de69d6ee2cade6"
+      },
+      "xukmi/TomBSDFBase": {
+        "source": "a_TomBSDFBase",
+        "bundle": "chara/tom/shaders/tombsdf.unity3d",
+        "properties": 28,
+        "contract": "d8231d96543661b4a79ea299946af2213ea0dad312e3de6c488881375dccdb58"
+      },
+      "xukmi/TomBSDF": {
+        "source": "a_TomBSDF",
+        "bundle": "chara/tom/shaders/tombsdf.unity3d",
+        "properties": 34,
+        "contract": "fc3bfaa6159a2ba37169c8e4c625b7e9dab6f73a148ed9ca5d0186f76aa5bb34"
+      },
+      "xukmi/TomBSDFAlpha": {
+        "source": "a_TomBSDFAlpha",
+        "bundle": "chara/tom/shaders/tombsdf.unity3d",
+        "properties": 36,
+        "contract": "674e47d016c1de5597a2c0c8cb70489ee26816ea864bd16a906cf100fa26be7e"
+      },
+      "tom/BSDF": {
+        "source": "a_BSDF",
+        "bundle": "chara/tom/shaders/tombsdf.unity3d",
+        "properties": 104,
+        "contract": "3c98d70766c386fa00fa03ba2f88d6ba4f4c148d8f153d16ed8dd31441156be8"
+      },
+      "tom/BSDFCutout": {
+        "source": "a_BSDFCutout",
+        "bundle": "chara/tom/shaders/tombsdf.unity3d",
+        "properties": 107,
+        "contract": "e3a6c4d693d44b48b36dec6b28f96d23f64c549532488cfed95b884f7a44674a"
+      },
+      "tom/BSDFAlpha": {
+        "source": "a_BSDFAlpha",
+        "bundle": "chara/tom/shaders/tombsdf.unity3d",
+        "properties": 85,
+        "contract": "4fea96e69fdb4aa6c03060838c6c5b46a616dbbb1ce98c0e315038d71f312baf"
+      },
+      "tom/BSDFAlphaBackFront": {
+        "source": "a_BSDFAlphaBackFront",
+        "bundle": "chara/tom/shaders/tombsdf.unity3d",
+        "properties": 84,
+        "contract": "5f1c4d70d5d3064e612680940d3909e658d6e5d4efc8380b5030317ea4966a45"
+      },
+      "tom/BSDFGlass": {
+        "source": "a_BSDFGlass",
+        "bundle": "chara/tom/shaders/tombsdf.unity3d",
+        "properties": 58,
+        "contract": "b3bfd6a8e58f57e2c2776074fe9baa0f2b4dd4fd651abbdbd2fd217446ae8db1"
+      },
+      "tom/BSDFTess": {
+        "source": "a_BSDFTess",
+        "bundle": "chara/tom/shaders/tombsdf.unity3d",
+        "properties": 102,
+        "contract": "9d0cd9a7bc6a330efc1fd647b0211e28724698612f05f936c487174ca5319f98"
+      },
+      "tom/BSDFCutoutTess": {
+        "source": "a_BSDFCutoutTess",
+        "bundle": "chara/tom/shaders/tombsdf.unity3d",
+        "properties": 105,
+        "contract": "55470eeb2ed8c35c618f9effdc13237743a4bef1067d656301f2aef6e002de48"
+      }
+    },
+    "lists": {
+      "List/Studio/tom_bsdf/ItemCategory_00_101011.csv": "6e7393e4a253c1fbbf2851342df0970a435c1552acc0c7646acf921509985779",
+      "List/Studio/tom_bsdf/ItemGroup_tom_bsdf.csv": "727871089a0d174b2d4268aab591decd455adb2d67030eaf9926be960cc27064",
+      "List/Studio/tom_bsdf/ItemList_00_101011_101011001.csv": "d75d932e10e27cfe5c8c240ea0e16c3f7f282c3b8d5632939e1d8215d832cc40"
+    },
+    "items": [
+      {
+        "ID": "1",
+        "Group Number": "101011",
+        "Category Number": "101011001",
+        "Name": "Tom Rectangle Area Light Prototype",
+        "Bundle Path": "chara/tom/shaders/tombsdf.unity3d",
+        "File Name": "a_RectAreaLight"
+      }
+    ]
+  },
+  "TomX": {
+    "guid": "tom.Shaders.X",
+    "version": "0.4.0",
+    "shaders": {
+      "tom/MainOpaqueX": {
+        "source": "a_TomMainOpaqueX",
+        "bundle": "chara/tom/shaders/tomx.unity3d",
+        "properties": 151,
+        "contract": "b466a667a18f10d68891810822085a30ff35c5feabd95c5cb99bbb95dd8a23a5"
+      },
+      "tom/MainAlphaX": {
+        "source": "a_TomMainAlphaX",
+        "bundle": "chara/tom/shaders/tomx.unity3d",
+        "properties": 158,
+        "contract": "cac06847ced7003dc241cecda2f9adc8d56ed897a8b3793f2c6dd4f94551fd8b"
+      },
+      "tom/MainAlphaX2Pass": {
+        "source": "a_TomMainAlphaX2Pass",
+        "bundle": "chara/tom/shaders/tomx.unity3d",
+        "properties": 157,
+        "contract": "5a44032425b3010cbf74ef48fea3a3a118eb0ea50088078742639c7ac29a07bc"
+      },
+      "tom/MainAlphaXBackFront": {
+        "source": "a_TomMainAlphaXBackFront",
+        "bundle": "chara/tom/shaders/tomx.unity3d",
+        "properties": 158,
+        "contract": "2aac39cfeb9d42ac368001f1f5d9bb2420cea0bf187b75a3e87fb90c9c2b2a6b"
+      },
+      "tom/HairX": {
+        "source": "a_TomHairX",
+        "bundle": "chara/tom/shaders/tomx.unity3d",
+        "properties": 177,
+        "contract": "8bc8dcb90f9361e8be499f72e06a1784aee2fb1086b9286836c13db4840d953d"
+      },
+      "tom/EyeWX": {
+        "source": "a_TomEyeWX",
+        "bundle": "chara/tom/shaders/tomx.unity3d",
+        "properties": 132,
+        "contract": "795a84282a2cd13d5a54b6215cdb556ccfadbea16950622c4978e2e6884c68b3"
+      },
+      "tom/EyeLayerX": {
+        "source": "a_TomEyeLayerX",
+        "bundle": "chara/tom/shaders/tomx.unity3d",
+        "properties": 14,
+        "contract": "301c74a1caae4ec90ac805a3ba4028854332c176a1d6e70af77a4d7bf248c186"
+      },
+      "tom/EyeCorneaX": {
+        "source": "a_TomEyeCorneaX",
+        "bundle": "chara/tom/shaders/tomx.unity3d",
+        "properties": 8,
+        "contract": "f0ed584ee09b8ed3772a4fafb5f3b37b3172692efb520b4a6ee3d50b18c103c1"
+      },
+      "tom/EyeX": {
+        "source": "a_TomEyeX",
+        "bundle": "chara/tom/shaders/tomx.unity3d",
+        "properties": 147,
+        "contract": "c7d1506438d0f19226d5e34a342474430a65a1f8fd0f1d519fc22f246ff15ff3"
+      },
+      "tom/SkinX": {
+        "source": "a_TomSkinX",
+        "bundle": "chara/tom/shaders/tomx.unity3d",
+        "properties": 213,
+        "contract": "ae50449ee0aa4f0117feac1f6f9d63e06b7f3af834e4c981a0e2db38fd854454"
+      },
+      "tom/LiquidX": {
+        "source": "a_TomLiquidX",
+        "bundle": "chara/tom/shaders/tomx.unity3d",
+        "properties": 57,
+        "contract": "d345874899691d643a6f33316931cf501db805578e197b275469a6f487c21a63"
+      },
+      "tom/MainOpaqueXTess": {
+        "source": "a_TomMainOpaqueXTess",
+        "bundle": "chara/tom/shaders/tomx.unity3d",
+        "properties": 163,
+        "contract": "485867ff3b76f8ffb8759fe5d787d7d62a4edb49764a4f4e609d2b20bed5f253"
+      },
+      "tom/SkinXTess": {
+        "source": "a_TomSkinXTess",
+        "bundle": "chara/tom/shaders/tomx.unity3d",
+        "properties": 225,
+        "contract": "03d78f9dab69424e11bcbe4f4cf1489b978962fc6c1bcba0cb2303c955187031"
+      },
+      "tom/MainAlphaXTess": {
+        "source": "a_TomMainAlphaXTess",
+        "bundle": "chara/tom/shaders/tomx.unity3d",
+        "properties": 170,
+        "contract": "2b7e9bbd063babc5da3003ab525c93845e6d25fad6cde2c57422da2d8fbc3821"
+      }
+    },
+    "lists": {},
+    "items": []
+  },
+  "TomLightingProbes": {
+    "guid": "tom.lightingprobes",
+    "version": "0.2.6",
+    "shaders": {
+      "tom/ReflectionProbeControl": {
+        "source": "a_ReflectionProbeControlME",
+        "bundle": "studio/tom/me/lighting_control_sources.unity3d",
+        "properties": 28,
+        "contract": "00dd147e3537e4c0df6be527c6d735833655300438d9560908ca24785cc55fd2"
+      },
+      "tom/SHVolumeControl": {
+        "source": "a_SHVolumeControlME",
+        "bundle": "studio/tom/me/lighting_control_sources.unity3d",
+        "properties": 30,
+        "contract": "67f1541c561544b4aff0278af63464e99f3aa36c4f6a8fcb7e4f98fd5ed13beb"
+      },
+      "tom/PlanarReflectionControl": {
+        "source": "a_PlanarReflectionControlME",
+        "bundle": "chara/tom/renderinfrastructure/planar.unity3d",
+        "properties": 20,
+        "contract": "597d5fbc6c6527a3d32ff9fd2cbd55467bb90c0857dba786f6d2b84ea52f4370"
+      },
+      "tom/ScreenReflectionControl": {
+        "source": "a_ScreenReflectionControlME",
+        "bundle": "chara/tom/renderinfrastructure/ssr.unity3d",
+        "properties": 5,
+        "contract": "7fa581c8aeb59d56e6d8da117d1469d2b3c500dfd393fbb39795717d9d879626"
+      }
+    },
+    "lists": {
+      "List/Studio/tom_lighting_probes/ItemCategory_00_101010.csv": "22b678a36a5e5e49cbd6d99f6e233afea5902721795053f6e5ce65d15421a58d",
+      "List/Studio/tom_lighting_probes/ItemGroup_tom_lighting_probes.csv": "81de5937bb6373ea65e83626417b33258bebc5efbe0973d501c9489118ae7af7",
+      "List/Studio/tom_lighting_probes/ItemList_00_101010_101010001.csv": "24a824ef4a65ea7664f0100696e9a6bc516358cf5f65d7ee5a6056639106c84b",
+      "List/Studio/tom_lighting_probes/ItemList_00_101010_101010002.csv": "191ac8e824ff553f7e84c3a111081342d4a3013b1d1e17e43a64dd6e619ecdbb"
+    },
+    "items": [
+      {
+        "ID": "1",
+        "Group Number": "101010",
+        "Category Number": "101010001",
+        "Name": "Tom Reflection Probe 256 Fast",
+        "Bundle Path": "studio/tom/tom_lighting_probes.unity3d",
+        "File Name": "a_TomReflectionProbe256"
+      },
+      {
+        "ID": "2",
+        "Group Number": "101010",
+        "Category Number": "101010001",
+        "Name": "Tom Reflection Probe 512 Standard",
+        "Bundle Path": "studio/tom/tom_lighting_probes.unity3d",
+        "File Name": "a_TomReflectionProbe512"
+      },
+      {
+        "ID": "3",
+        "Group Number": "101010",
+        "Category Number": "101010001",
+        "Name": "Tom Reflection Probe 1024 High",
+        "Bundle Path": "studio/tom/tom_lighting_probes.unity3d",
+        "File Name": "a_TomReflectionProbe1024"
+      },
+      {
+        "ID": "4",
+        "Group Number": "101010",
+        "Category Number": "101010001",
+        "Name": "Tom SH Volume 3x2x3 Fast",
+        "Bundle Path": "studio/tom/tom_lighting_probes.unity3d",
+        "File Name": "a_TomSHVolumeFast"
+      },
+      {
+        "ID": "5",
+        "Group Number": "101010",
+        "Category Number": "101010001",
+        "Name": "Tom SH Volume 4x3x4 Standard",
+        "Bundle Path": "studio/tom/tom_lighting_probes.unity3d",
+        "File Name": "a_TomSHVolumeStandard"
+      },
+      {
+        "ID": "6",
+        "Group Number": "101010",
+        "Category Number": "101010002",
+        "Name": "Planar Reflection Surface",
+        "Bundle Path": "chara/tom/renderinfrastructure/planar.unity3d",
+        "File Name": "a_PlanarReflectionSurface"
+      },
+      {
+        "ID": "7",
+        "Group Number": "101010",
+        "Category Number": "101010002",
+        "Name": "Screen Space Reflection Settings",
+        "Bundle Path": "chara/tom/renderinfrastructure/ssr.unity3d",
+        "File Name": "a_ScreenReflectionSettings"
+      }
+    ]
+  },
+  "physical": {
+    "AnisoEnergy.bin": "1072dfebb5a413741c96e7cfc7b82fb06f97f815ab8c5a7b8c85febc5d73934c",
+    "Energy.bin": "537190309c0d9406ca023ae503d3c022ea4bf925ce792bae2a106ca61b256726",
+    "FilmEnergy.bin": "386b10f9ce316c7711ec85f20dbe2b04db4d121d3b667408e25b42bd42b39457",
+    "RectLTC.bin": "c50431d998558d6c310fdbc2f595bfd686bb37fa1cb7581748c8bc29515bb4fc"
+  },
+  "defaults": "089900bda93bf008a33cc077235ef9d259d7bcc6ed12e764331b60a331459423"
+}

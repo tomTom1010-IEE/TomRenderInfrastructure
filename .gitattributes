@@ -1,1 +1,10 @@
+# Preserve the audited source, native IDs and lookup data exactly.
 * -text
+*.shader diff
+*.cginc diff
+*.cs diff
+*.compute diff
+*.xml diff
+*.meta diff
+*.json diff
+*.bin binary
